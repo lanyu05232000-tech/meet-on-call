@@ -1,12 +1,17 @@
-// Backup reindeer named On-Call: sleeps in his harness all
-// November, answers a pager, and the twist — 'five minutes
-// away' since 1987, exactly like every backup ever.
+// Naming the standby reindeer after the most dreaded work
+// arrangement: permanently harnessed, pager-ready, and forever
+// five minutes away. The 1987 start date is the punchline.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const line =
-  "Meet On-Call — sleeps in his harness all November, answers a pager, and has been 'five minutes away' since 1987.";
-if (line.length > 160) throw new Error("over the 160-char limit");
+const ceiling = 160;
+const introduction =
+  "Meet On-Call, Santa's backup reindeer: harness on since Nov 1, pager on his antler, 0 flights logged, '5 minutes away' every Eve since 1987.";
+
+if (introduction.length > ceiling) {
+  throw new Error(`introduction exceeds ${ceiling} characters`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", line + "\n");
-console.log(`${line} (${line.length}/160)`);
+writeFileSync("/output/entry.txt", introduction + "\n", "utf8");
+console.log(introduction);
+console.log(`character count: ${introduction.length}/${ceiling}`);
